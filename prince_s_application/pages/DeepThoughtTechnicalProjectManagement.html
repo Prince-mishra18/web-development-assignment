@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Technical Project Management Training | Deep Thought Learning Platform
+    </title>
+    <meta
+      name="description"
+      content="Master technical project management with Deep Thought's interactive learning platform. Explore video tutorials, thread-building exercises, and the 4SA methodology for comprehensive project management education."
+    />
+    <meta
+      name="keywords"
+      content="project management, technical training, 4SA method, thread building, management education, Deep Thought"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Technical Project Management Training | Deep Thought Learning Platform"
+    />
+    <meta
+      property="og:description"
+      content="Master technical project management with Deep Thought's interactive learning platform. Explore video tutorials, thread-building exercises, and the 4SA methodology."
+    />
+    <style>
+      /* Reset and base styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background-color: #ffffff;
+        line-height: 1.6;
+        color: #000000;
+      } /* Layout components */
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-height: 100vh;
+      }
+      .header-section {
+        width: 100%;
+        height: 90px;
+        background-image: url("../assets/images/img_group_1729.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .content-wrapper {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 16px;
+        gap: 18px;
+      }
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 1066px;
+        margin: 0 auto;
+        gap: 74px;
+      }
+      .page-header {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        width: 100%;
+      }
+      .title-row {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+      }
+      .page-title {
+        font-size: 20px;
+        font-family: Poppins;
+        font-weight: 700;
+        line-height: 30px;
+        color: #0029ff;
+        text-align: center;
+      }
+      .submit-btn {
+        font-size: 12px;
+        font-family: Poppins;
+        font-weight: 500;
+        line-height: 18px;
+        color: #ffffff;
+        background-color: #0029ff;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 24px;
+        cursor: pointer;
+        align-self: center;
+        transition: all 0.3s ease;
+      }
+      .submit-btn:hover {
+        background-color: #0021cc;
+        transform: translateY(-2px);
+      }
+      .intro-section {
+        background-color: #e9ecef;
+        border-radius: 5px;
+        padding: 24px 16px;
+        width: 100%;
+      }
+      .intro-title {
+        font-size: 18px;
+        font-family: Poppins;
+        font-weight: 700;
+        line-height: 27px;
+        color: #000000;
+        margin-bottom: 10px;
+      }
+      .intro-text {
+        font-size: 14px;
+        font-family: Poppins;
+        font-weight: 400;
+        line-height: 21px;
+        color: #000000;
+      }
+      .cards-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 56px;
+        width: 100%;
+      }
+      .cards-row {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        width: 100%;
+      }
+      .card {
+        background-color: #fcfcfc;
+        border-radius: 14px;
+        box-shadow: 0px -4px 4px #0000003f;
+        width: 100%;
+        overflow: hidden;
+      }
+      .card-header {
+        background-color: #000000;
+        border-radius: 14px 14px 0px 0px;
+        padding: 12px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .card-title {
+        font-size: 16px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 600;
+        line-height: 22px;
+        color: #ffffff;
+      }
+      .info-icon {
+        width: 22px;
+        height: 22px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-family: Poly;
+        font-weight: 400;
+        color: #000000;
+      }
+      .card-content {
+        padding: 20px;
+      }
+      .description-text {
+        font-size: 14px;
+        font-family: "Open Sans", sans-serif;
+        line-height: 22px;
+        margin-bottom: 16px;
+      }
+      .description-label {
+        font-weight: 600;
+        color: #000000;
+      }
+      .description-content {
+        font-weight: 400;
+        color: #000000;
+      }
+      .video-container {
+        width: 100%;
+        height: 200px;
+        background-color: #000000;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -16px;
+      }
+      .video-placeholder {
+        background-image: url("../assets/images/img_image_13.png");
+        background-size: cover;
+        background-position: center;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+      } /* Thread builder specific styles */
+      .thread-section {
+        background-color: #fcfcfc;
+        box-shadow: 0px 1px 1px #0000003f;
+        padding: 20px;
+        margin-top: -16px;
+      }
+      .thread-header {
+        background-color: #fdffc033;
+        border: 0 solid #00000066;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        gap: 70px;
+        margin-bottom: 30px;
+      }
+      .thread-arrow {
+        width: 14px;
+        height: 8px;
+      }
+      .thread-title {
+        font-size: 20px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 700;
+        line-height: 28px;
+        color: #000000;
+      }
+      .input-row {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 50px;
+      }
+      .floating-input {
+        background-color: #00000006;
+        border: 0 solid #3333337f;
+        border-radius: 10px;
+        padding: 2px 6px 14px 6px;
+        box-shadow: 1px 3px 8px #0000001f;
+        font-size: 12px;
+        font-family: "Open Sans", sans-serif;
+        color: #6c757d;
+        width: 100%;
+      }
+      .tools-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+      .tool-icon {
+        width: 20px;
+        height: 20px;
+      }
+      .dropdown {
+        background-color: #ffffff;
+        border-radius: 5px;
+        padding: 8px 18px 8px 8px;
+        box-shadow: 0px 2px 4px #0000003f;
+        font-size: 10px;
+        font-family: Poppins;
+        font-weight: 600;
+        color: #000000;
+        border: none;
+        cursor: pointer;
+        min-width: 100px;
+      }
+      .sub-thread-btn {
+        background-color: #0029ff;
+        border-radius: 10px;
+        padding: 8px 16px;
+        border: none;
+        color: #ffffff;
+        font-size: 12px;
+        font-family: Roboto;
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+      }
+      .sub-thread-btn:hover {
+        background-color: #0021cc;
+        transform: translateY(-2px);
+      }
+      .plus-icon {
+        font-size: 20px;
+        font-family: Roboto;
+        font-weight: 400;
+      }
+      .summary-textarea {
+        background-color: #00000006;
+        border: 0 solid #3333337f;
+        border-radius: 10px;
+        padding: 30px 14px 12px 14px;
+        box-shadow: 1px 3px 8px #0000001f;
+        font-size: 12px;
+        font-family: "Open Sans", sans-serif;
+        color: #999999;
+        width: 100%;
+        min-height: 80px;
+        resize: vertical;
+      } /* Article editor styles */
+      .editor-section {
+        padding: 26px;
+      }
+      .editor-label {
+        font-size: 16px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 600;
+        color: #000000;
+        margin-bottom: 14px;
+        display: block;
+      }
+      .editor-input {
+        background-color: #fbfbfb;
+        border-radius: 5px;
+        padding: 12px;
+        box-shadow: -2px 2px 6px #00000026;
+        border: none;
+        width: 100%;
+        font-size: 14px;
+        margin-bottom: 26px;
+      }
+      .editor-toolbar {
+        background-color: #fbfbfb;
+        border-radius: 5px 5px 0px 0px;
+        padding: 10px;
+        box-shadow: 0px 2px 10px #0000002d;
+        margin-bottom: 0;
+      }
+      .toolbar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+      .toolbar-item {
+        font-size: 12px;
+        font-family: Poppins;
+        color: #606060;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      .toolbar-item:hover {
+        color: #0029ff;
+      }
+      .toolbar-controls {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .toolbar-icon {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+      .paragraph-selector {
+        background-color: #ebebeb;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        color: #606060;
+      }
+      .editor-content {
+        background-color: #fbfbfb;
+        box-shadow: -2px 2px 6px #00000026;
+        width: 100%;
+        height: 142px;
+        border: 1px solid #d1cece;
+        border-radius: 0px 0px 14px 14px;
+      } /* 4SA Method styles */
+      .method-content {
+        padding: 22px;
+      }
+      .method-description {
+        background-color: #f2f2f2;
+        padding: 16px;
+        margin-bottom: 16px;
+        border-radius: 8px;
+      }
+      .expandable-section {
+        border: 1px solid #d8d7d7;
+        background-color: #fbfbfb;
+        border-radius: 8px;
+        padding: 6px 14px;
+        margin-bottom: 16px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+      }
+      .expand-arrow {
+        width: 14px;
+        height: 8px;
+      }
+      .section-title {
+        font-size: 16px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 600;
+        color: #000000;
+      }
+      .section-content {
+        font-size: 14px;
+        font-family: "Open Sans", sans-serif;
+        color: #000000;
+        line-height: 19px;
+        margin-top: 16px;
+      }
+      .see-more-link {
+        font-size: 14px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 600;
+        color: #5f6060;
+        text-decoration: none;
+        display: block;
+        text-align: right;
+        margin-top: 18px;
+        cursor: pointer;
+      }
+      .see-more-link:hover {
+        color: #0029ff;
+      }
+      .example-section {
+        border: 1px solid #d8d7d7;
+        background-color: #fbfbfb;
+        border-radius: 8px;
+        padding: 8px 24px;
+        margin-top: 24px;
+        width: 88%;
+        margin-left: auto;
+      }
+      .example-title {
+        font-size: 16px;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 600;
+        color: #000000;
+      }
+      .example-content {
+        font-size: 14px;
+        font-family: "Open Sans", sans-serif;
+        color: #000000;
+        line-height: 20px;
+        margin-top: 12px;
+      } /* Sidebar styles */
+      .sidebar {
+        position: fixed;
+        left: -250px;
+        top: 90px;
+        width: 250px;
+        height: calc(100vh - 90px);
+        background-color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 1px 4px 4px #0000003f;
+        transition: left 0.3s ease;
+        z-index: 1000;
+        padding: 26px;
+      }
+      .sidebar.open {
+        left: 0;
+      }
+      .sidebar-toggle {
+        position: fixed;
+        left: 20px;
+        top: 120px;
+        width: 68px;
+        height: 68px;
+        background-color: #0029ff;
+        border: 1px solid #0029ff;
+        border-radius: 20px;
+        color: #ffffff;
+        font-size: 36px;
+        font-family: Poppins;
+        font-weight: 400;
+        cursor: pointer;
+        z-index: 1001;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+      .sidebar-toggle:hover {
+        background-color: #0021cc;
+        transform: scale(1.05);
+      } /* Notice board */
+      .notice-board {
+        position: fixed;
+        right: 20px;
+        top: 120px;
+        width: 94px;
+        background-color: #ffffff;
+        border-radius: 30px 0px 30px 0px;
+        box-shadow: 0px -4px 4px #0000003f;
+        z-index: 1000;
+      }
+      .notice-header {
+        background-color: #000000;
+        border-radius: 24px 24px 0px 0px;
+        padding: 12px 6px;
+        text-align: center;
+      }
+      .close-icon {
+        width: 34px;
+        height: 34px;
+        margin-bottom: 30px;
+      }
+      .notice-text {
+        font-size: 16px;
+        font-family: Poppins;
+        font-weight: 400;
+        line-height: 24px;
+        color: #ffffff;
+        text-align: center;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+      } /* Floating action buttons */
+      .fab-container {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 1000;
+      }
+      .fab {
+        width: 84px;
+        height: 84px;
+        background-color: #0029ff;
+        border-radius: 42px;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0px 4px 12px rgba(0, 41, 255, 0.3);
+      }
+      .fab:hover {
+        background-color: #0021cc;
+        transform: translateY(-4px);
+        box-shadow: 0px 8px 20px rgba(0, 41, 255, 0.4);
+      }
+      .fab img {
+        width: 40px;
+        height: 40px;
+      } /* Responsive media queries */
+      @media (min-width: 640px) {
+        .content-wrapper {
+          padding: 24px;
+        }
+        .page-title {
+          font-size: 24px;
+          line-height: 36px;
+        }
+        .title-row {
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .intro-section {
+          padding: 24px 26px;
+        }
+        .intro-title {
+          font-size: 20px;
+          line-height: 30px;
+        }
+        .input-row {
+          flex-direction: row;
+          gap: 26px;
+        }
+        .floating-input {
+          flex: 1;
+        }
+        .cards-row {
+          flex-direction: row;
+          gap: 52px;
+        }
+        .card {
+          flex: 1;
+        }
+        .video-container {
+          height: 250px;
+        }
+      }
+      @media (min-width: 768px) {
+        .content-wrapper {
+          padding: 32px;
+          flex-direction: row;
+          gap: 54px;
+        }
+        .sidebar {
+          position: static;
+          width: 132px;
+          height: auto;
+          margin-bottom: 18px;
+        }
+        .sidebar-toggle {
+          display: none;
+        }
+        .main-content {
+          flex: 1;
+          margin-left: 54px;
+        }
+        .page-title {
+          font-size: 28px;
+          line-height: 42px;
+          text-align: left;
+        }
+        .video-container {
+          height: 290px;
+        }
+        .notice-board {
+          right: 50px;
+          top: 108px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .page-title {
+          font-size: 28px;
+        }
+        .main-content {
+          max-width: 1066px;
+        }
+        .cards-row {
+          gap: 52px;
+        }
+        .card-content {
+          padding: 28px;
+        }
+        .method-content {
+          padding: 26px;
+        }
+        .editor-section {
+          padding: 26px;
+        }
+      }
+      @media (min-width: 1280px) {
+        .content-wrapper {
+          padding: 54px;
+        }
+        .main-content {
+          margin-left: 54px;
+        }
+      } /* Interactive states */
+      button:focus {
+        outline: 2px solid #0029ff;
+        outline-offset: 2px;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: 2px solid #0029ff;
+        outline-offset: 2px;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0px -8px 16px #0000001f;
+        transition: all 0.3s ease;
+      }
+      .expandable-section:hover {
+        background-color: #f8f9fa;
+      } /* Hidden elements for mobile */
+      @media (max-width: 767px) {
+        .notice-board {
+          display: none;
+        }
+      }
+    </style>
+    <script
+      type="module"
+      src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fprincesa8895back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"
+    ></script>
+  </head>
+  <body>
+    <main class="main-container">
+      <header class="header-section" role="banner"></header>
+      <div class="content-wrapper">
+        <aside class="sidebar" id="sidebar" role="navigation">
+          <div class="sidebar-content">
+            <button
+              class="sidebar-toggle"
+              id="sidebarToggle"
+              aria-label="Toggle sidebar"
+            >
+              1
+            </button>
+          </div>
+        </aside>
+        <section class="main-content">
+          <div class="page-header">
+            <div class="title-row">
+              <h1 class="page-title">Technical Project Management</h1>
+              <button class="submit-btn" type="button">Submit task</button>
+            </div>
+            <div class="intro-section">
+              <h2 class="intro-title">Explore the world of management</h2>
+              <p class="intro-text">
+                As a project manager, you play an important role in leading a
+                project through initiation, planning, execution, monitoring,
+                controlling and completion. How? Do you want to manage each and
+                every step of your life?
+              </p>
+            </div>
+          </div>
+          <div class="cards-grid">
+            <div class="cards-row">
+              <article class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Technical Project Management</h3>
+                  <div class="info-icon">i</div>
+                </div>
+                <div class="card-content">
+                  <p class="description-text">
+                    <span class="description-label">Description:</span
+                    ><span class="description-content">
+                      Story of Alignment Scope of Agility Specific Accountable
+                      Staggering Approach</span
+                    >
+                  </p>
+                  <div class="video-container">
+                    <div
+                      class="video-placeholder"
+                      role="img"
+                      aria-label="Technical Project Management video thumbnail"
+                    ></div>
+                  </div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Threadbuild</h3>
+                  <div class="info-icon">i</div>
+                </div>
+                <div class="card-content">
+                  <p class="description-text">
+                    <span class="description-label">Description:</span
+                    ><span class="description-content">
+                      Watch the video and threadbuild, and jot out key threads
+                      while watching the video</span
+                    >
+                  </p>
+                  <div class="thread-section">
+                    <div class="thread-header">
+                      <img
+                        src="../assets/images/img_arrow_down.svg"
+                        alt="Expand"
+                        class="thread-arrow"
+                      />
+                      <h4 class="thread-title">Thread A</h4>
+                    </div>
+                    <div class="input-row">
+                      <input
+                        type="text"
+                        class="floating-input"
+                        placeholder="Sub thread 1"
+                        aria-label="Sub thread 1"
+                      /><input
+                        type="text"
+                        class="floating-input"
+                        placeholder="Sub Interpretation 1"
+                        aria-label="Sub interpretation 1"
+                      />
+                    </div>
+                    <div class="tools-row">
+                      <img
+                        src="../assets/images/img_vector.svg"
+                        alt="Tool 1"
+                        class="tool-icon"
+                      /><img
+                        src="../assets/images/img_vector_blue_gray_900.svg"
+                        alt="Tool 2"
+                        class="tool-icon"
+                      /><img
+                        src="../assets/images/img_vector_blue_gray_900_20x20.svg"
+                        alt="Tool 3"
+                        class="tool-icon"
+                      /><img
+                        src="../assets/images/img_vector_blue_gray_900_18x18.svg"
+                        alt="Tool 4"
+                        class="tool-icon"
+                      /><select class="dropdown" aria-label="Select Category">
+                        <option>Select Categ</option></select
+                      ><select class="dropdown" aria-label="Select Process">
+                        <option>Select Proces</option>
+                      </select>
+                    </div>
+                    <button class="sub-thread-btn" type="button">
+                      <span class="plus-icon">+</span
+                      ><span>Sub-thread</span></button
+                    ><textarea
+                      class="summary-textarea"
+                      placeholder="Enter Text Here"
+                      aria-label="Summary for Thread A"
+                    ></textarea>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="cards-row">
+              <article class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Structure your Pointers</h3>
+                  <div class="info-icon">i</div>
+                </div>
+                <div class="card-content editor-section">
+                  <p class="description-text">
+                    <span class="description-label">Description :</span
+                    ><span class="description-content">
+                      Write a 300 - 400 word article from your thread . Publish
+                      your understanding and showcase your understanding to the
+                      entire world
+                    </span>
+                  </p>
+                  <label class="editor-label" for="articleTitle">Title</label
+                  ><input
+                    type="text"
+                    id="articleTitle"
+                    class="editor-input"
+                    aria-label="Article title"
+                  /><label class="editor-label" for="articleContent"
+                    >Content</label
+                  >
+                  <div class="editor-toolbar">
+                    <div class="toolbar-menu">
+                      <span class="toolbar-item">File</span
+                      ><span class="toolbar-item">Edit</span
+                      ><span class="toolbar-item">View</span
+                      ><span class="toolbar-item">Insert</span
+                      ><span class="toolbar-item">Format</span
+                      ><span class="toolbar-item">Tools</span
+                      ><span class="toolbar-item">Table</span
+                      ><span class="toolbar-item">Help</span>
+                    </div>
+                    <div class="toolbar-controls">
+                      <img
+                        src="../assets/images/img_arrow_curve_left_right.svg"
+                        alt="Undo"
+                        class="toolbar-icon"
+                      /><img
+                        src="../assets/images/img_arrow_curve_left_down.svg"
+                        alt="Redo"
+                        class="toolbar-icon"
+                      /><img
+                        src="../assets/images/img_arrow_expand_02.svg"
+                        alt="Expand"
+                        class="toolbar-icon"
+                      />
+                      <div class="paragraph-selector">Paragraph</div>
+                      <div style="display: flex; gap: 2px">
+                        <div
+                          style="
+                            width: 5px;
+                            height: 5px;
+                            background-color: #606060;
+                            border-radius: 2px;
+                          "
+                        ></div>
+                        <div
+                          style="
+                            width: 5px;
+                            height: 5px;
+                            background-color: #606060;
+                            border-radius: 2px;
+                          "
+                        ></div>
+                        <div
+                          style="
+                            width: 5px;
+                            height: 5px;
+                            background-color: #606060;
+                            border-radius: 2px;
+                          "
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="editor-content"
+                    id="articleContent"
+                    role="textbox"
+                    aria-label="Article content editor"
+                  ></div>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card-header">
+                  <h3 class="card-title">4SA Method</h3>
+                  <div class="info-icon">i</div>
+                </div>
+                <div class="card-content method-content">
+                  <div class="method-description">
+                    <p class="description-text">
+                      <span class="description-label">Description :</span
+                      ><span class="description-content">
+                        To Explore more read more
+                      </span>
+                    </p>
+                    <img
+                      src="../assets/images/img_arrow_down.svg"
+                      alt="Expand"
+                      class="expand-arrow"
+                      style="margin-left: 14px"
+                    />
+                  </div>
+                  <h4 class="section-title" style="margin-bottom: 16px">
+                    Introduction
+                  </h4>
+                  <div class="section-content">
+                    <p>The 4SA Method , How to bring a idea into progress ?</p>
+                    <a href="#" class="see-more-link">See More</a>
+                  </div>
+                  <div class="expandable-section">
+                    <div class="section-header">
+                      <img
+                        src="../assets/images/img_arrow_down.svg"
+                        alt="Expand"
+                        class="expand-arrow"
+                      />
+                      <h5 class="section-title">Thread A</h5>
+                    </div>
+                  </div>
+                  <div class="section-content">
+                    <p>
+                      How are you going to develop your stratergy ? Which method
+                      are you going to use to develop a stratergy ? What if the
+                      project is lengthy?
+                    </p>
+                    <a href="#" class="see-more-link">See More</a>
+                  </div>
+                  <div class="example-section">
+                    <h6 class="example-title">Example 1</h6>
+                  </div>
+                  <div class="example-content">
+                    <p>You have a concept , How will you put into progress?</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </div>
+      <aside class="notice-board" role="complementary">
+        <div class="notice-header">
+          <img
+            src="../assets/images/img_x_01.svg"
+            alt="Close"
+            class="close-icon"
+          />
+          <div class="notice-text">Notice Board</div>
+        </div>
+      </aside>
+      <div class="fab-container">
+        <button class="fab" type="button" aria-label="Help">
+          <img
+            src="../assets/images/img_question_mark_2.png"
+            alt="Help"
+          /></button
+        ><button class="fab" type="button" aria-label="Meeting">
+          <img src="../assets/images/img_meeting_1.png" alt="Meeting" /></button
+        ><button class="fab" type="button" aria-label="Schedule">
+          <img src="../assets/images/img_schedule_1_1.png" alt="Schedule" />
+        </button>
+      </div>
+    </main>
+    <script>
+      // Sidebar toggle functionality const sidebarToggle = document.getElementById('sidebarToggle'); const sidebar = document.getElementById('sidebar'); sidebarToggle.addEventListener('click', function() { sidebar.classList.toggle('open'); }); // Close sidebar when clicking outside on mobile document.addEventListener('click', function(event) { if (window.innerWidth < 768 && !sidebar.contains(event.target) && !sidebarToggle.contains(event.target) && sidebar.classList.contains('open')) { sidebar.classList.remove('open'); } }); // Expandable sections functionality const expandableSections = document.querySelectorAll('.expandable-section'); expandableSections.forEach(section => { section.addEventListener('click', function() { const arrow = this.querySelector('.expand-arrow'); if (arrow) { arrow.style.transform = arrow.style.transform === 'rotate(180deg)' ? 'rotate(0deg)' : 'rotate(180deg)'; } }); }); // Floating Action Button interactions const fabs = document.querySelectorAll('.fab'); fabs.forEach(fab => { fab.addEventListener('click', function() { const label = this.getAttribute('aria-label'); console.log(`${label} button clicked`); // Add specific functionality for each FAB here }); }); // Form interactions const submitBtn = document.querySelector('.submit-btn'); submitBtn.addEventListener('click', function() { console.log('Submit task clicked'); // Add submit functionality here }); const subThreadBtn = document.querySelector('.sub-thread-btn'); subThreadBtn.addEventListener('click', function() { console.log('Add sub-thread clicked'); // Add sub-thread functionality here }); // Dropdown interactions const dropdowns = document.querySelectorAll('.dropdown'); dropdowns.forEach(dropdown => { dropdown.addEventListener('change', function() { console.log(`Dropdown changed: ${this.value}`); }); }); // Responsive behavior window.addEventListener('resize', function() { if (window.innerWidth >= 768) { sidebar.classList.remove('open'); } });
+    </script>
+  </body>
+</html>
